@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04 # Playwright does not support ubuntu-latest (26.04) yet
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Use Node.js
       uses: actions/setup-node@v4
