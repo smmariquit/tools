@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ogImages } from "../../../lib/og";
+import ToolFallback from "../../components/ToolFallback";
 import ToolPageBottom from "../../components/ToolPageBottom";
 import BackpayClient from "./Client";
 
@@ -31,10 +32,16 @@ export default async function BackpayCalculatorPage({
 }: {
 	params: Promise<{ locale: string }>;
 }) {
-	setRequestLocale((await params).locale);
+	const { locale } = await params;
+	setRequestLocale(locale);
+	const t = await getTranslations({ locale, namespace: "BackpayCalculator" });
 	return (
 		<>
-			<Suspense fallback={<div className="loading">Loading...</div>}>
+			<Suspense
+				fallback={
+					<ToolFallback name={t("title")} description={t("subtitle")} />
+				}
+			>
 				<BackpayClient />
 			</Suspense>
 			<ToolPageBottom slug="philippine-backpay-computation-guide" />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ogImages } from "../../../lib/og";
+import ToolFallback from "../../components/ToolFallback";
 import ToolPageBottom from "../../components/ToolPageBottom";
 import Client from "./Client";
 
@@ -52,12 +53,7 @@ export default async function BudgetCalculatorPage({
 			/>
 			<Suspense
 				fallback={
-					<div
-						className="tool-grid card"
-						style={{ textAlign: "center", padding: "40px" }}
-					>
-						Loading calculator...
-					</div>
+					<ToolFallback name={jsonLd.name} description={jsonLd.description} />
 				}
 			>
 				<Client />

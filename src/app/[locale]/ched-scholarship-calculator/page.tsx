@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ogImages } from "../../../lib/og";
+import ToolFallback from "../../components/ToolFallback";
 import ToolPageBottom from "../../components/ToolPageBottom";
 import CHEDScholarshipClient from "./Client";
 
@@ -35,10 +36,18 @@ export default async function CHEDScholarshipPage({
 }) {
 	const p = await params;
 	setRequestLocale(p.locale);
+	const t = await getTranslations({
+		locale: p.locale,
+		namespace: "CHEDScholarship",
+	});
 
 	return (
 		<>
-			<Suspense fallback={<div>Loading...</div>}>
+			<Suspense
+				fallback={
+					<ToolFallback name={t("title")} description={t("subtitle")} />
+				}
+			>
 				<CHEDScholarshipClient />
 			</Suspense>
 			<ToolPageBottom slug="ched-scholarship-guide" />

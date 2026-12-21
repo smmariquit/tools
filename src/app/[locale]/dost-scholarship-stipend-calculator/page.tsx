@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ogImages } from "../../../lib/og";
+import ToolFallback from "../../components/ToolFallback";
 import ToolPageBottom from "../../components/ToolPageBottom";
 import DOSTScholarshipStipendClient from "./Client";
 
@@ -34,9 +35,17 @@ export default async function Page({
 }) {
 	const { locale } = await params;
 	setRequestLocale(locale);
+	const t = await getTranslations({
+		locale: locale,
+		namespace: "DOSTScholarshipStipend",
+	});
 	return (
 		<>
-			<Suspense fallback={<div className="loading">Loading...</div>}>
+			<Suspense
+				fallback={
+					<ToolFallback name={t("title")} description={t("subtitle")} />
+				}
+			>
 				<DOSTScholarshipStipendClient />
 			</Suspense>
 			<ToolPageBottom slug="dost-scholarship-stipend-guide" />

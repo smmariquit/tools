@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
 import { ThemeToggle } from "../../../components/ThemeToggle";
 import LanguageSwitcher from "../../components/LanguageSwitcher";
@@ -10,6 +10,7 @@ import Logo from "../../components/Logo";
 
 export default function Navbar() {
 	const t = useTranslations("Navigation");
+	const locale = useLocale();
 	const [isOpen, setIsOpen] = useState(false);
 	const router = useRouter();
 	const pathname = usePathname();
@@ -61,7 +62,7 @@ export default function Navbar() {
 				}}
 			>
 				<Link
-					href="/"
+					href={`/${locale}`}
 					style={{
 						display: "flex",
 						alignItems: "center",
@@ -131,7 +132,7 @@ export default function Navbar() {
 						</form>
 					</search>
 					<Link
-						href="/"
+						href={`/${locale}`}
 						className="nav-link"
 						onClick={() => setIsOpen(false)}
 						style={{ display: "flex", alignItems: "center", gap: "6px" }}
@@ -151,7 +152,7 @@ export default function Navbar() {
 						{t("tools")}
 					</Link>
 					<Link
-						href="/blog"
+						href={`/${locale}/blog`}
 						className="nav-link"
 						onClick={() => setIsOpen(false)}
 						style={{ display: "flex", alignItems: "center", gap: "6px" }}
@@ -172,7 +173,7 @@ export default function Navbar() {
 						{t("blog")}
 					</Link>
 					<Link
-						href="/salary-calculator"
+						href={`/${locale}/salary-calculator`}
 						className="nav-link"
 						onClick={() => setIsOpen(false)}
 						style={{ display: "flex", alignItems: "center", gap: "6px" }}
@@ -193,7 +194,7 @@ export default function Navbar() {
 						{t("salary")}
 					</Link>
 					<Link
-						href="/13th-month-pay-calculator"
+						href={`/${locale}/13th-month-pay-calculator`}
 						className="nav-link"
 						onClick={() => setIsOpen(false)}
 						style={{ display: "flex", alignItems: "center", gap: "6px" }}
@@ -216,7 +217,7 @@ export default function Navbar() {
 						{t("13thMonth")}
 					</Link>
 					<Link
-						href="/pagibig-calculator"
+						href={`/${locale}/pagibig-calculator`}
 						className="nav-link"
 						onClick={() => setIsOpen(false)}
 						style={{ display: "flex", alignItems: "center", gap: "6px" }}

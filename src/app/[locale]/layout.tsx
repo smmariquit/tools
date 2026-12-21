@@ -167,7 +167,7 @@ export default async function RootLayout({
 									>
 										<div>
 											<Link
-												href="/"
+												href={`/${locale}`}
 												style={{
 													display: "flex",
 													alignItems: "center",
@@ -214,7 +214,7 @@ export default async function RootLayout({
 													}}
 												>
 													<Link
-														href="/about"
+														href={`/${locale}/about`}
 														style={{
 															color: "var(--text-secondary)",
 															fontSize: "14px",
@@ -223,7 +223,7 @@ export default async function RootLayout({
 														{t("about")}
 													</Link>
 													<Link
-														href="/faq"
+														href={`/${locale}/faq`}
 														style={{
 															color: "var(--text-secondary)",
 															fontSize: "14px",
@@ -232,7 +232,7 @@ export default async function RootLayout({
 														{t("faq")}
 													</Link>
 													<Link
-														href="/contact"
+														href={`/${locale}/contact`}
 														style={{
 															color: "var(--text-secondary)",
 															fontSize: "14px",
@@ -273,7 +273,7 @@ export default async function RootLayout({
 													}}
 												>
 													<Link
-														href="/privacy-policy"
+														href={`/${locale}/privacy-policy`}
 														style={{
 															color: "var(--text-secondary)",
 															fontSize: "14px",
@@ -282,7 +282,7 @@ export default async function RootLayout({
 														{t("privacy")}
 													</Link>
 													<Link
-														href="/editorial-policy"
+														href={`/${locale}/editorial-policy`}
 														style={{
 															color: "var(--text-secondary)",
 															fontSize: "14px",
@@ -291,7 +291,7 @@ export default async function RootLayout({
 														{t("editorial")}
 													</Link>
 													<Link
-														href="/terms-of-use"
+														href={`/${locale}/terms-of-use`}
 														style={{
 															color: "var(--text-secondary)",
 															fontSize: "14px",
@@ -300,7 +300,7 @@ export default async function RootLayout({
 														{t("terms")}
 													</Link>
 													<Link
-														href="/accessibility"
+														href={`/${locale}/accessibility`}
 														style={{
 															color: "var(--text-secondary)",
 															fontSize: "14px",

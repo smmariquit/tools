@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ogImages } from "../../../lib/og";
+import ToolFallback from "../../components/ToolFallback";
 import ToolPageBottom from "../../components/ToolPageBottom";
 import PagibigAffordabilityClient from "./Client";
 
@@ -35,9 +36,17 @@ export default async function PagibigAffordabilityCalculatorPage({
 	params: Promise<{ locale: string }>;
 }) {
 	setRequestLocale((await params).locale);
+	const t = await getTranslations({
+		locale: (await params).locale,
+		namespace: "PagibigAffordability",
+	});
 	return (
 		<>
-			<Suspense fallback={<div className="loading">Loading...</div>}>
+			<Suspense
+				fallback={
+					<ToolFallback name={t("title")} description={t("subtitle")} />
+				}
+			>
 				<PagibigAffordabilityClient />
 			</Suspense>
 			<ToolPageBottom slug="pagibig-housing-loan-affordability-guide" />

@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ogImages } from "../../../lib/og";
+import ToolFallback from "../../components/ToolFallback";
 import ToolPageBottom from "../../components/ToolPageBottom";
 import BillSplitterClient from "./Client";
 
@@ -31,9 +32,14 @@ export default async function Page({
 }) {
 	const { locale } = await params;
 	setRequestLocale(locale);
+	const t = await getTranslations({ locale, namespace: "BillSplitter" });
 	return (
 		<>
-			<Suspense fallback={<div className="loading">Loading...</div>}>
+			<Suspense
+				fallback={
+					<ToolFallback name={t("title")} description={t("subtitle")} />
+				}
+			>
 				<BillSplitterClient />
 			</Suspense>
 			<ToolPageBottom slug="how-to-split-bills-properly" />

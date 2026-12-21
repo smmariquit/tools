@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ogImages } from "../../../lib/og";
+import ToolFallback from "../../components/ToolFallback";
 import ToolPageBottom from "../../components/ToolPageBottom";
 import SeparationPayClient from "./Client";
 
@@ -32,9 +33,17 @@ export default async function SeparationPayCalculatorPage({
 	params: Promise<{ locale: string }>;
 }) {
 	setRequestLocale((await params).locale);
+	const t = await getTranslations({
+		locale: (await params).locale,
+		namespace: "SeparationPay",
+	});
 	return (
 		<>
-			<Suspense fallback={<div className="loading">Loading...</div>}>
+			<Suspense
+				fallback={
+					<ToolFallback name={t("title")} description={t("subtitle")} />
+				}
+			>
 				<SeparationPayClient />
 			</Suspense>
 			<ToolPageBottom slug="philippine-separation-pay-guide" />
