@@ -66,8 +66,8 @@ export default async function EcommerceFeePage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="shopee-lazada-seller-fees-explained" />
 			</Suspense>
+			<ToolPageBottom slug="shopee-lazada-seller-fees-explained" />
 		</>
 	);
 }

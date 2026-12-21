@@ -55,8 +55,8 @@ export default async function ElectricBillPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="meralco-electric-bill-guide" />
 			</Suspense>
+			<ToolPageBottom slug="meralco-electric-bill-guide" />
 		</>
 	);
 }

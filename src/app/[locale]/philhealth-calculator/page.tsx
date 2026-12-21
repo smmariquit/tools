@@ -69,8 +69,8 @@ export default async function PhilHealthPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="philhealth-contribution-table-2026" />
 			</Suspense>
+			<ToolPageBottom slug="philhealth-contribution-table-2026" />
 		</>
 	);
 }

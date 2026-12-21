@@ -61,8 +61,8 @@ export default async function AmilyarPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="amilyar-real-property-tax-guide" />
 			</Suspense>
+			<ToolPageBottom slug="amilyar-real-property-tax-guide" />
 		</>
 	);
 }

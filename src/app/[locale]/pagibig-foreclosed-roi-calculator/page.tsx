@@ -69,8 +69,8 @@ export default async function PagibigRoiPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="pagibig-foreclosed-property-roi" />
 			</Suspense>
+			<ToolPageBottom slug="pagibig-foreclosed-property-roi" />
 		</>
 	);
 }

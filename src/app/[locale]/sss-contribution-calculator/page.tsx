@@ -66,8 +66,8 @@ export default async function SssCalculatorPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="sss-contribution-table-2026" />
 			</Suspense>
+			<ToolPageBottom slug="sss-contribution-table-2026" />
 		</>
 	);
 }

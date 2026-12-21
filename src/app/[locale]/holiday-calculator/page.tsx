@@ -69,8 +69,8 @@ export default async function HolidayPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="philippine-holiday-pay-rules" />
 			</Suspense>
+			<ToolPageBottom slug="philippine-holiday-pay-rules" />
 		</>
 	);
 }

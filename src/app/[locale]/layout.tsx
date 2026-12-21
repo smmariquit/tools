@@ -26,7 +26,6 @@ import {
 	setRequestLocale,
 } from "next-intl/server";
 import { ThemeProvider } from "../../components/ThemeProvider";
-import AdSenseLoader from "../components/AdSenseLoader";
 import Canonical from "../components/Canonical";
 import CookieConsent from "../components/CookieConsent";
 import WavyDivider from "../components/doodle/WavyDivider";
@@ -109,6 +108,15 @@ export default async function RootLayout({
 				{/* ponytail: Grow by Mediavine (faves.grow.me) disabled during
 					    AdSense re-review — a competing ad/engagement network on the page
 					    reads as "made-for-ads" to reviewers. Restore after approval. */}
+				{/* ponytail: plain loader only, no ad slots (AdBanner stays null). A
+					    static tag in the server HTML is what AdSense site verification
+					    and the crawler read, a script injected after hydration is not.
+					    Keep it a bare script, Next's <Script> adds data-nscript. */}
+				<script
+					async
+					src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9785940474424207"
+					crossOrigin="anonymous"
+				/>
 				{/* GA4 exists to verify sessions for the Journey by Mediavine
 					    application; PostHog stays the real analytics. */}
 				<Script
@@ -123,7 +131,6 @@ export default async function RootLayout({
 				<a href="#main-content" className="skip-to-content">
 					{t("skipToContent")}
 				</a>
-				<AdSenseLoader />
 				<Canonical />
 				<ThemeProvider>
 					<NextIntlClientProvider messages={messages}>

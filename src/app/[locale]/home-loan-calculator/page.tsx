@@ -61,8 +61,8 @@ export default async function HomeLoanCalculatorPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="philippine-home-loan-guide-bank-comparison" />
 			</Suspense>
+			<ToolPageBottom slug="philippine-home-loan-guide-bank-comparison" />
 		</>
 	);
 }

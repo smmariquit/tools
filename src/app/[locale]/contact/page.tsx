@@ -1,8 +1,19 @@
-"use client";
-
+import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
-export default function Contact() {
+export const metadata: Metadata = {
+	title: "Contact PHTools | Questions and Corrections",
+	description:
+		"Email or message the PHTools maintainer with a question, a bug report or a correction to a Philippine rate, table or formula.",
+};
+
+export default async function Contact({
+	params,
+}: {
+	params: Promise<{ locale: string }>;
+}) {
+	setRequestLocale((await params).locale);
 	return (
 		<div style={{ maxWidth: "600px", margin: "0 auto", paddingBottom: "40px" }}>
 			<div

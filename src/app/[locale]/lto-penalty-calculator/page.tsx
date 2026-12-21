@@ -61,8 +61,8 @@ export default async function LtoPenaltyPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="lto-late-registration-penalty" />
 			</Suspense>
+			<ToolPageBottom slug="lto-late-registration-penalty" />
 		</>
 	);
 }

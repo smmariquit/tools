@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+
+export const metadata: Metadata = {
+	title: "Terms of Use and Financial Disclaimer | PHTools",
+	description:
+		"The terms for using PHTools calculators and guides, including why results are estimates and are not tax, legal or financial advice.",
+};
+
 export default async function TermsOfUse({
 	params,
 }: {

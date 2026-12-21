@@ -61,8 +61,8 @@ export default async function ThirteenthMonthPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="how-to-compute-13th-month-pay" />
 			</Suspense>
+			<ToolPageBottom slug="how-to-compute-13th-month-pay" />
 		</>
 	);
 }

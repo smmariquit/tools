@@ -61,8 +61,8 @@ export default async function CarLoanCalculatorPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="philippine-car-loan-guide-bank-vs-dealer" />
 			</Suspense>
+			<ToolPageBottom slug="philippine-car-loan-guide-bank-vs-dealer" />
 		</>
 	);
 }

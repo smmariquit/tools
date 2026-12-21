@@ -61,8 +61,8 @@ export default async function IncomeTaxPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="income-tax-brackets-2026" />
 			</Suspense>
+			<ToolPageBottom slug="income-tax-brackets-2026" />
 		</>
 	);
 }

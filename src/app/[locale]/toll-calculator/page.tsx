@@ -55,8 +55,8 @@ export default async function TollCalculatorPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="philippine-toll-fees-guide" />
 			</Suspense>
+			<ToolPageBottom slug="philippine-toll-fees-guide" />
 		</>
 	);
 }

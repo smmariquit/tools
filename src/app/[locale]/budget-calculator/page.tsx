@@ -61,8 +61,8 @@ export default async function BudgetCalculatorPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="budget-reverse-salary-calculator-guide" />
 			</Suspense>
+			<ToolPageBottom slug="budget-reverse-salary-calculator-guide" />
 		</>
 	);
 }

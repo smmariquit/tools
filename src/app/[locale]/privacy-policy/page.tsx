@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+
+export const metadata: Metadata = {
+	title: "Privacy Policy | PHTools",
+	description:
+		"What PHTools collects, which cookies and analytics it uses, how Google advertising cookies work on the site and how to reach the data protection contact.",
+};
+
 export default async function PrivacyPolicy({
 	params,
 }: {
@@ -9,7 +17,7 @@ export default async function PrivacyPolicy({
 		<div style={{ maxWidth: "800px", margin: "0 auto", paddingBottom: "40px" }}>
 			<div className="page-header" style={{ marginBottom: "24px" }}>
 				<h1 className="page-title">Privacy Policy</h1>
-				<p className="page-subtitle">Last Updated: August 7, 2026</p>
+				<p className="page-subtitle">Last Updated: December 21, 2026</p>
 			</div>
 
 			<div className="card" style={{ color: "var(--text-primary)" }}>
@@ -85,21 +93,52 @@ export default async function PrivacyPolicy({
 				<h2
 					style={{ fontSize: "18px", marginTop: "24px", marginBottom: "12px" }}
 				>
-					5. Google DoubleClick DART Cookie
+					5. Google AdSense and Advertising Cookies
 				</h2>
 				<p style={{ marginBottom: "16px" }}>
-					Google is one of a third-party vendor on our site. It also uses
-					cookies, known as DART cookies, to serve ads to our site visitors
-					based upon their visit to our site and other sites on the internet.
-					However, visitors may choose to decline the use of DART cookies by
-					visiting the Google ad and content network Privacy Policy at the
-					following URL –{" "}
+					We use Google AdSense to serve ads on PHTools. Google and its
+					third-party partners use cookies and similar identifiers to serve ads
+					based on your prior visits to PHTools and other websites.
+					Google&apos;s use of advertising cookies lets it and its partners show
+					ads based on your browsing across the web.
+				</p>
+				<p style={{ marginBottom: "16px" }}>
+					You can opt out of personalized advertising at any time through{" "}
+					<a
+						href="https://adssettings.google.com/"
+						target="_blank"
+						rel="noopener noreferrer"
+						style={{ color: "var(--primary)", textDecoration: "underline" }}
+					>
+						Google Ad Settings
+					</a>
+					. You can also opt out of third-party vendor cookies used for
+					personalized advertising at{" "}
+					<a
+						href="https://www.aboutads.info/choices/"
+						target="_blank"
+						rel="noopener noreferrer"
+						style={{ color: "var(--primary)", textDecoration: "underline" }}
+					>
+						aboutads.info
+					</a>
+					. For details on how Google handles data from partner sites, read{" "}
+					<a
+						href="https://policies.google.com/technologies/partner-sites"
+						target="_blank"
+						rel="noopener noreferrer"
+						style={{ color: "var(--primary)", textDecoration: "underline" }}
+					>
+						How Google uses information from sites or apps that use our services
+					</a>{" "}
+					and{" "}
 					<a
 						href="https://policies.google.com/technologies/ads"
 						target="_blank"
 						rel="noopener noreferrer"
+						style={{ color: "var(--primary)", textDecoration: "underline" }}
 					>
-						https://policies.google.com/technologies/ads
+						Google&apos;s Advertising Privacy Policy
 					</a>
 					.
 				</p>
@@ -107,21 +146,20 @@ export default async function PrivacyPolicy({
 				<h2
 					style={{ fontSize: "18px", marginTop: "24px", marginBottom: "12px" }}
 				>
-					6. Third Party Privacy Policies
+					6. Third-Party Advertising and Privacy Policies
 				</h2>
 				<p style={{ marginBottom: "16px" }}>
-					Third-party ad servers or ad networks uses technologies like cookies,
-					JavaScript, or Web Beacons that are used in their respective
-					advertisements and links that appear on PHTools, which are sent
-					directly to users&apos; browser. They automatically receive your IP
-					address when this occurs.
+					Third-party ad servers and ad networks use technologies like cookies,
+					JavaScript, or web beacons in ads and links served on PHTools. These
+					requests go directly to your browser and automatically receive your IP
+					address. We don&apos;t have access to or control over the cookies used
+					by third-party advertisers.
 				</p>
 				<p style={{ marginBottom: "16px" }}>
-					PHTools&apos;s Privacy Policy does not apply to other advertisers or
-					websites. Thus, we are advising you to consult the respective Privacy
-					Policies of these third-party ad servers for more detailed
-					information. It may include their practices and instructions about how
-					to opt-out of certain options.
+					PHTools&apos;s Privacy Policy doesn&apos;t apply to other advertisers
+					or websites. Check the respective privacy policies of those
+					third-party ad servers for more details on their practices and how to
+					opt out.
 				</p>
 
 				<h2

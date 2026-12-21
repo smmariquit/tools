@@ -61,8 +61,8 @@ export default async function BpoCalculatorPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="bpo-night-differential-philippines" />
 			</Suspense>
+			<ToolPageBottom slug="bpo-night-differential-philippines" />
 		</>
 	);
 }

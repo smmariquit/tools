@@ -66,8 +66,8 @@ export default async function PagIbigPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="pagibig-contribution-table-2026" />
 			</Suspense>
+			<ToolPageBottom slug="pagibig-contribution-table-2026" />
 		</>
 	);
 }

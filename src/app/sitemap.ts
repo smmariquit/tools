@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { articleCanonicalTool } from "../lib/articleCanonicals";
 import { getAllPostsMeta } from "../lib/mdx";
 import { toolCategories } from "../lib/routes";
 
@@ -29,12 +30,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
 				priority: tool.priority,
 			})),
 		),
-		...getAllPostsMeta().map((post) => ({
-			url: `${baseUrl}/en/blog/${post.slug}`,
-			lastModified: new Date(post.updatedAt || post.date),
-			changeFrequency: "yearly" as const,
-			priority: 0.7,
-		})),
+		// Posts embedded on a tool page canonicalize to it, so listing them would
+		// submit duplicates. Only standalone posts belong here.
+		...getAllPostsMeta()
+			.filter((post) => !articleCanonicalTool[post.slug])
+			.map((post) => ({
+				url: `${baseUrl}/en/blog/${post.slug}`,
+				lastModified: new Date(post.updatedAt || post.date),
+				changeFrequency: "yearly" as const,
+				priority: 0.7,
+			})),
 	];
 }
 

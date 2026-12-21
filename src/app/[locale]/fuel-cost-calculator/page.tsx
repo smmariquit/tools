@@ -61,8 +61,8 @@ export default async function FuelCostPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="philippine-fuel-cost-trip-calculator" />
 			</Suspense>
+			<ToolPageBottom slug="philippine-fuel-cost-trip-calculator" />
 		</>
 	);
 }

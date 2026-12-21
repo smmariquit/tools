@@ -61,8 +61,8 @@ export default async function FreelanceTaxPage({
 				}
 			>
 				<Client />
-				<ToolPageBottom slug="upwork-freelance-tax-guide" />
 			</Suspense>
+			<ToolPageBottom slug="upwork-freelance-tax-guide" />
 		</>
 	);
 }
