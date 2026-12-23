@@ -1,10 +1,10 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import { setRequestLocale } from "next-intl/server";
 import { slugify, zonalData } from "../../../data/zonalValues";
 import { ogImages } from "../../../lib/og";
 import ToolEyebrow from "../../components/doodle/ToolEyebrow";
 import ToolIllustration from "../../components/illustrations/ToolIllustration";
+import Link from "../../components/LocaleLink";
 import ToolPageBottom from "../../components/ToolPageBottom";
 import ToolLayout from "../components/ToolLayout";
 

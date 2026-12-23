@@ -2,7 +2,6 @@
   "Index": {
     "title": "Libreng Online Tools para sa mga Pinoy",
     "subtitle": "Mga saktong calculator, generator, ug uban pang utilities nga gihimo gyud para sa Pilipinas.",
-    "worksOffline": "Mogana Offline",
     "heroEyebrow": "para sa mga Pinoy ✦",
     "searchNote": "psst: sulayi ang \"income tax\" o \"sss\"",
     "paginationPrev": "Miagi",
@@ -31,13 +30,13 @@
     "blogEyebrow": "gikan sa notebook ✦"
   },
   "VisitorCount": {
-    "helped": "{count} ang natabangan",
-    "helpedSite": "{count} ka Pinoy ang natabangan",
+    "helped": "{count} ka visit",
+    "helpedSite": "{count} ka visit",
     "aria": "Nakatabang na kini nga page sa {count} ka tawo"
   },
   "Share": {
     "copyLink": "Kopyaha link",
-		"copyText": "Kopyaha ang teksto",
+    "copyText": "Kopyaha ang teksto",
     "copied": "Nakopya na!"
   },
   "Navigation": {
@@ -49,7 +48,12 @@
     "searchPlaceholder": "Pangitaa ang tool, e.g. sweldo, tax...",
     "idPhoto": "Litrato sa ID"
   },
+  "TrustBadge": {
+    "title": "Para sa {year} ang rates dinhi",
+    "message": "Last nga na-review niadtong {date}. I-check ang pinakabag-o nga issuance usa mag-file o mobayad."
+  },
   "Footer": {
+    "allTools": "Tanang tools",
     "skipToContent": "Diretso sa content",
     "tagline": "Libre, accurate, ug paspas nga online calculators ug utilities nga gihimo para sa Pilipinas.",
     "company": "Mahitungod kanamo",
@@ -495,7 +499,7 @@
     },
     "civil-service-reviewer": {
       "name": "Civil Service Exam Reviewer",
-      "desc": "Offline-capable nga mock exams para sa Philippine Civil Service Exam (CSE)."
+      "desc": "Mock exams para sa Philippine Civil Service Exam (CSE)."
     },
     "promissory-note-generator": {
       "name": "Promissory Note Generator",
@@ -1443,7 +1447,7 @@
     "fiveDaysSil": "5 ka Adlaw nga SIL Cash:",
     "totalEquivalent": "Total nga Katumbas:",
     "totalRetirementPay": "Total nga Retirement Pay:",
-		"underFiveYearsNote": "Pahinumdom: ang retirement benefit ubos sa RA 7641 kasagarang nagkinahanglan og labing menos 5 ka tuig nga serbisyo (ug retirement age). Kung kulang niini, goodwill computation lang kini nga kantidad, dili legal nga katungod."
+    "underFiveYearsNote": "Pahinumdom: ang retirement benefit ubos sa RA 7641 kasagarang nagkinahanglan og labing menos 5 ka tuig nga serbisyo (ug retirement age). Kung kulang niini, goodwill computation lang kini nga kantidad, dili legal nga katungod."
   },
   "InfluencerRate": {
     "metaTitle": "Calculator sa Influencer ug Talent Rate sa Pilipinas",
@@ -1522,12 +1526,12 @@
     "plateEndingLabel": "Plate Ending Digit (Bulan)",
     "scheduledMonthLabel": "Gitakdang Bulan:",
     "plateMiddleLabel": "Plate Middle Digit (Semana)",
-		"scheduledWeekLabel": "Gitakda nga semana:",
-		"weeks": {
-			"w1": "ika-1 hangtod ika-7 sa bulan",
-			"w2": "ika-8 hangtod ika-14 sa bulan",
-			"w3": "ika-15 hangtod katapusan sa bulan"
-		},
+    "scheduledWeekLabel": "Gitakda nga semana:",
+    "weeks": {
+      "w1": "ika-1 hangtod ika-7 sa bulan",
+      "w2": "ika-8 hangtod ika-14 sa bulan",
+      "w3": "ika-15 hangtod katapusan sa bulan"
+    },
     "lateMonthLabel": "Nag-renew ko PAST sa akong gitakdang bulan (50% penalty)",
     "lateWeekLabel": "Sakto ang bulan, pero PAST na sa akong gitakdang semana (Flat penalty)",
     "estimatedFeesTitle": "Banabana nga LTO Fees",
@@ -1616,8 +1620,8 @@
     "entryOrigin": "Entry (Gigikanan)",
     "exitDestination": "Exit (Padulngan)",
     "feeLabel": "Fee:",
-		"rateUnavailable": "Walay published rate para niini nga ruta",
-		"rateUnavailableNote": "Adunay leg nga walay published rate sa kasamtangang TRB matrix, busa giisip kini nga ₱0 sa total. Tan-awa ang toll matrix sa operator para niadtong mga segment.",
+    "rateUnavailable": "Walay published rate para niini nga ruta",
+    "rateUnavailableNote": "Adunay leg nga walay published rate sa kasamtangang TRB matrix, busa giisip kini nga ₱0 sa total. Tan-awa ang toll matrix sa operator para niadtong mga segment.",
     "addExpressway": "+ Pagdugang og Expressway",
     "totalTollFees": "Tibuok Toll Fees",
     "totalEstimatedCost": "Tibuok Estimated Cost",
@@ -1728,9 +1732,9 @@
   "CivilServiceReviewer": {
     "backToTools": "Balik sa Tools",
     "title": "Reviewer sa Civil Service Exam",
-    "subtitle": "Offline-capable nga mock exam questions nga adunay instant scoring ug explanations.",
+    "subtitle": "Mock exam questions nga adunay instant scoring ug explanations.",
     "metaTitle": "Civil Service Exam Reviewer | Pilipinas",
-    "metaDescription": "Offline-capable nga mock exam questions para sa Philippine Civil Service Examination (CSE), adunay instant scoring ug explanations.",
+    "metaDescription": "Mock exam questions para sa Philippine Civil Service Examination (CSE), adunay instant scoring ug explanations.",
     "questionProgress": "Pangutana {current} sa {total}",
     "score": "Iskor: {score}",
     "explanation": "Pasabot:",
@@ -1887,7 +1891,7 @@
     "excessWeightFee": "Bayad sa Sobrang Gibug-aton:",
     "codHandlingFee": "COD Handling Fee:",
     "totalEstimated": "Total nga Gibanabanang Shipping:",
-		"ratesDisclaimer": "Ballpark figures lang ang rates dinhi base sa kasagarang presyo sa couriers, dili live quotes. Kumpirmaha ang aktwal nga rate sa imong courier una mag-ship."
+    "ratesDisclaimer": "Ballpark figures lang ang rates dinhi base sa kasagarang presyo sa couriers, dili live quotes. Kumpirmaha ang aktwal nga rate sa imong courier una mag-ship."
   },
   "InvoiceFactoring": {
     "metaTitle": "Invoice Factoring & Discount Calculator | Pilipinas",
@@ -1948,7 +1952,7 @@
     "locationLabel": "Lugar sa Execution",
     "dueDateLabel": "Petsa sa Pagbayad (Due Date)",
     "generatedDocument": "Gihimong Dokumento",
-    "offlineSecure": "Offline / Secure",
+    "offlineSecure": "Modagan sa imong browser",
     "template": "PROMISSORY NOTE\n\nAmount: {amount}\nDate: {date}\nLocation: {address}\n\nFOR VALUE RECEIVED, I, {borrower} (the \"Borrower\"), promise to pay {lender} (the \"Lender\"), the principal sum of {amount}, in Philippine currency.\n\nThis note shall be payable in full on or before {dueDate}. In the event of default in the payment of this note, the Borrower agrees to pay all reasonable costs of collection, including attorney''s fees.\n\nIN WITNESS WHEREOF, the Borrower has executed this Promissory Note on the date and place first above written.\n\n___________________________\n{borrower} (Borrower)\n\n___________________________\n{lender} (Lender)\n"
   },
   "DigitalTicketGenerator": {

@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { PostMeta } from "../../../lib/mdx";
+import Link from "../../components/LocaleLink";
 import Pagination from "../components/Pagination";
 
 const POSTS_PER_PAGE = 6;

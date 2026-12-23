@@ -1,10 +1,10 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { SSS_BENEFIT_MSC_CAP } from "../../../core/calculators/sssMaternity";
 import { calculateSSSPension } from "../../../core/calculators/sssPension";
+import { useShareParams } from "../../../hooks/useShareParams";
 import InteractiveSlider from "../components/InteractiveSlider";
 import TipCard from "../components/TipCard";
 import ToolHeader from "../components/ToolHeader";
@@ -12,9 +12,7 @@ import ToolLayout from "../components/ToolLayout";
 
 export default function SssPensionClient() {
 	const t = useTranslations("SSSPension");
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
+	const [searchParams, setShareParams] = useShareParams();
 
 	const [mounted, setMounted] = useState(false);
 	const [amsc, setAmsc] = useState(
@@ -38,9 +36,7 @@ export default function SssPensionClient() {
 				newSearchParams.delete(key);
 			}
 		}
-		router.replace(`${pathname}?${newSearchParams.toString()}`, {
-			scroll: false,
-		});
+		setShareParams(newSearchParams);
 	};
 
 	// Computations

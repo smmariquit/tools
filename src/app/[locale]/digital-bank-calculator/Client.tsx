@@ -1,9 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
+import { useShareParams } from "../../../hooks/useShareParams";
 import InteractiveSlider from "../components/InteractiveSlider";
 import TipCard from "../components/TipCard";
 import ToolHeader from "../components/ToolHeader";
@@ -123,9 +123,7 @@ const DIGITAL_BANKS: DigitalBank[] = [
 
 export default function DigitalBankClient() {
 	const t = useTranslations("DigitalBank");
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
+	const [searchParams, setShareParams] = useShareParams();
 	const selectId = useId();
 
 	const [mounted, setMounted] = useState(false);
@@ -158,9 +156,7 @@ export default function DigitalBankClient() {
 				newSearchParams.delete(key);
 			}
 		}
-		router.replace(`${pathname}?${newSearchParams.toString()}`, {
-			scroll: false,
-		});
+		setShareParams(newSearchParams);
 	};
 
 	const handleBankChange = (e: React.ChangeEvent<HTMLSelectElement>) => {

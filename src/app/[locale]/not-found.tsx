@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { allToolPaths, toolCategories } from "../../lib/routes";
+import Link from "../components/LocaleLink";
 
 // Branded 404 so a wrong URL (or a crawler hitting a dead link) lands on
 // something useful — home, search, and a few popular tools — instead of a

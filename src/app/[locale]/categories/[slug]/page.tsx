@@ -1,9 +1,9 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { toolCategories } from "../../../../lib/routes";
 import BackButton from "../../../components/BackButton";
+import Link from "../../../components/LocaleLink";
 
 function slugify(text: string) {
 	return text
@@ -31,7 +31,7 @@ export async function generateMetadata({
 	if (!categoryData) return {};
 	return {
 		title: `${categoryData.category} Calculators & Tools | PHTools`,
-		description: `Explore our highly accurate ${categoryData.category.toLowerCase()} calculators for the Philippines.`,
+		description: `${categoryData.items.length} free ${categoryData.category.toLowerCase()} calculators for the Philippines, each with a guide to the formula it uses.`,
 	};
 }
 
@@ -70,17 +70,12 @@ export default async function CategoryHubPage({
 					color: "var(--text-secondary)",
 				}}
 			>
-				<h3 style={{ marginTop: 0, color: "var(--primary, var(--primary))" }}>
-					About this Category Hub
-				</h3>
 				<p style={{ margin: 0, lineHeight: 1.6 }}>
-					Welcome to the official <strong>{categoryData.category}</strong> hub.
-					The tools listed here are built utilizing strict Philippine statutory
-					regulations, institutional frameworks, and academic benchmarks.
-					Whether you are dealing with government contributions, complex
-					academic grading, or real estate amortization, every calculator below
-					features a peer-reviewed mathematical algorithm and an extensive
-					methodological guide to ensure absolute accuracy and transparency.
+					These are all {categoryData.items.length} calculators in{" "}
+					{categoryData.category}. Each page has a guide below the calculator
+					that explains the formula and works through an example. Results are
+					estimates, so confirm them with the agency or school before you act on
+					them.
 				</p>
 			</div>
 
@@ -107,7 +102,7 @@ export default async function CategoryHubPage({
 						}}
 						className="hub-tool-card"
 					>
-						<h3
+						<h2
 							style={{
 								fontSize: "1.1rem",
 								marginBottom: "8px",
@@ -115,7 +110,7 @@ export default async function CategoryHubPage({
 							}}
 						>
 							{item.name}
-						</h3>
+						</h2>
 						<p
 							style={{
 								color: "var(--text-secondary)",

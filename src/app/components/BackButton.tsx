@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
 import type { CSSProperties, ReactNode } from "react";
 
 type Props = {
@@ -20,12 +21,13 @@ export default function BackButton({
 	style,
 }: Props) {
 	const router = useRouter();
+	const locale = useLocale();
 
 	const handleClick = () => {
 		if (window.history.length > 1) {
 			router.back();
 		} else {
-			router.push(fallbackHref);
+			router.push(`/${locale}${fallbackHref === "/" ? "" : fallbackHref}`);
 		}
 	};
 

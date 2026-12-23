@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm";
 import AdBanner from "../../app/[locale]/components/AdBanner";
 import { getPostBySlug } from "../../lib/mdx";
 import AuthorBio from "./AuthorBio";
+import { MdxLink } from "./LocaleLink";
 import MdxChart from "./mdx/MdxChart";
 import RegionalNote from "./mdx/RegionalNote";
 import { mdxTableComponents } from "./mdx/tableComponents";
@@ -138,16 +139,7 @@ export default function ToolArticle({ slug }: { slug: string }) {
 			li: (props: React.HTMLAttributes<HTMLLIElement>) => (
 				<li style={{ marginBottom: "10px" }} {...props} />
 			),
-			a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-				<a
-					style={{
-						color: "var(--primary)",
-						textDecoration: "underline",
-						fontWeight: 500,
-					}}
-					{...props}
-				/>
-			),
+			a: MdxLink,
 			strong: (props: React.HTMLAttributes<HTMLElement>) => (
 				<strong
 					style={{ fontWeight: 700, color: "var(--text-primary)" }}

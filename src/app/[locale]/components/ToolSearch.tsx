@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -8,6 +7,7 @@ import { toolCategories } from "../../../lib/routes";
 import { rankTools } from "../../../lib/toolSearch";
 import { doodles } from "../../components/illustrations/doodles";
 import ToolIllustration from "../../components/illustrations/ToolIllustration";
+import Link from "../../components/LocaleLink";
 import ToolIcon from "../../components/ToolIcon";
 import Pagination from "./Pagination";
 

@@ -585,7 +585,7 @@ export const toolCategories = [
 			{
 				name: "Civil Service Exam Reviewer",
 				path: "/civil-service-reviewer",
-				desc: "Offline-capable mock exams for the Philippine CSE.",
+				desc: "Mock exams for the Philippine CSE.",
 				tags: [
 					"civil service",
 					"cse",
@@ -686,7 +686,7 @@ export const toolCategories = [
 			{
 				name: "BIR Zonal Value & Real Estate Tax Engine",
 				path: "/zonal-value-calculator",
-				desc: "Calculate Capital Gains Tax and DST instantly using our massive database of street-level BIR Zonal Values.",
+				desc: "Calculate Capital Gains Tax and DST from BIR zonal values for selected barangays.",
 				tags: [
 					"zonal value",
 					"bir",

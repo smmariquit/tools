@@ -2,7 +2,6 @@
   "Index": {
     "title": "Libreng Tools Para sa mga Pinoy",
     "subtitle": "Mga accurate na calculator, generator, at utilities na ginawa para sa Pinas.",
-    "worksOffline": "Gumagana Offline",
     "heroEyebrow": "gawa ng Pinoy, para sa Pinoy ✦",
     "searchNote": "Subukan mo \"income tax\" o \"sss\"",
     "paginationPrev": "Nakaraan",
@@ -31,13 +30,13 @@
     "blogEyebrow": "galing sa notebook ✦"
   },
   "VisitorCount": {
-    "helped": "{count} ang natulungan",
-    "helpedSite": "{count} Pinoy ang natulungan",
+    "helped": "{count} visits",
+    "helpedSite": "{count} visits",
     "aria": "Nakatulong na ang page na ito sa {count} katao"
   },
   "Share": {
     "copyLink": "Kopyahin link",
-		"copyText": "Kopyahin ang teksto",
+    "copyText": "Kopyahin ang teksto",
     "copied": "Nakopya na!"
   },
   "Navigation": {
@@ -49,7 +48,12 @@
     "pagibig": "Pag-IBIG/MP2",
     "idPhoto": "ID Photo"
   },
+  "TrustBadge": {
+    "title": "Pang-{year} ang rates dito",
+    "message": "Huling na-review noong {date}. I-check ang pinakabagong issuance bago mag-file o magbayad."
+  },
   "Footer": {
+    "allTools": "Lahat ng tools",
     "skipToContent": "Diretso sa content",
     "tagline": "Libre, accurate, at mabilis na online calculators at utilities na ginawa para sa Pilipinas.",
     "company": "Tungkol sa amin",
@@ -948,7 +952,7 @@
     },
     "civil-service-reviewer": {
       "name": "Civil Service Exam Reviewer",
-      "desc": "Offline-capable mock exams para sa Philippine Civil Service Exam (CSE)."
+      "desc": "Mock exams para sa Philippine Civil Service Exam (CSE)."
     },
     "promissory-note-generator": {
       "name": "Promissory Note Generator",
@@ -1443,7 +1447,7 @@
     "fiveDaysSil": "5 Araw na SIL Cash:",
     "totalEquivalent": "Total na Katumbas:",
     "totalRetirementPay": "Total na Retirement Pay:",
-		"underFiveYearsNote": "Paalala: ang retirement benefit sa ilalim ng RA 7641 ay karaniwang nangangailangan ng hindi bababa sa 5 taon ng serbisyo (at retirement age). Kapag kulang dito, goodwill computation lang ang halagang ito, hindi legal na karapatan."
+    "underFiveYearsNote": "Paalala: ang retirement benefit sa ilalim ng RA 7641 ay karaniwang nangangailangan ng hindi bababa sa 5 taon ng serbisyo (at retirement age). Kapag kulang dito, goodwill computation lang ang halagang ito, hindi legal na karapatan."
   },
   "InfluencerRate": {
     "metaTitle": "Calculator ng Influencer & Talent Rate sa Pilipinas",
@@ -1522,12 +1526,12 @@
     "plateEndingLabel": "Plate Ending Digit (Buwan)",
     "scheduledMonthLabel": "Nakatakdang Buwan:",
     "plateMiddleLabel": "Plate Middle Digit (Linggo)",
-		"scheduledWeekLabel": "Nakatakdang linggo:",
-		"weeks": {
-			"w1": "ika-1 hanggang ika-7 ng buwan",
-			"w2": "ika-8 hanggang ika-14 ng buwan",
-			"w3": "ika-15 hanggang katapusan ng buwan"
-		},
+    "scheduledWeekLabel": "Nakatakdang linggo:",
+    "weeks": {
+      "w1": "ika-1 hanggang ika-7 ng buwan",
+      "w2": "ika-8 hanggang ika-14 ng buwan",
+      "w3": "ika-15 hanggang katapusan ng buwan"
+    },
     "lateMonthLabel": "Nagre-renew ako PAST sa nakatakdang buwan ko (50% penalty)",
     "lateWeekLabel": "Tama ang buwan, pero PAST na sa nakatakdang linggo ko (Flat penalty)",
     "estimatedFeesTitle": "Tinatayang LTO Fees",
@@ -1616,8 +1620,8 @@
     "entryOrigin": "Entry (Pinanggalingan)",
     "exitDestination": "Exit (Patutunguhan)",
     "feeLabel": "Bayad:",
-		"rateUnavailable": "Walang published rate para sa ruta na ito",
-		"rateUnavailableNote": "May leg na walang published rate sa kasalukuyang TRB matrix, kaya bilang ₱0 ito sa total. Tingnan ang toll matrix ng operator para sa mga segment na iyon.",
+    "rateUnavailable": "Walang published rate para sa ruta na ito",
+    "rateUnavailableNote": "May leg na walang published rate sa kasalukuyang TRB matrix, kaya bilang ₱0 ito sa total. Tingnan ang toll matrix ng operator para sa mga segment na iyon.",
     "addExpressway": "+ Magdagdag ng Expressway",
     "totalTollFees": "Kabuuang Toll Fees",
     "totalEstimatedCost": "Kabuuang Estimated Cost",
@@ -1728,9 +1732,9 @@
   "CivilServiceReviewer": {
     "backToTools": "Balik sa Tools",
     "title": "Reviewer sa Civil Service Exam",
-    "subtitle": "Offline-capable na mock exam questions na may instant scoring at explanations.",
+    "subtitle": "Mock exam questions na may instant scoring at explanations.",
     "metaTitle": "Civil Service Exam Reviewer | Pilipinas",
-    "metaDescription": "Offline-capable na mock exam questions para sa Philippine Civil Service Examination (CSE), may instant scoring at explanations.",
+    "metaDescription": "Mock exam questions para sa Philippine Civil Service Examination (CSE), may instant scoring at explanations.",
     "questionProgress": "Tanong {current} sa {total}",
     "score": "Iskor: {score}",
     "explanation": "Paliwanag:",
@@ -1887,7 +1891,7 @@
     "excessWeightFee": "Bayad sa Sobrang Bigat:",
     "codHandlingFee": "Handling Fee sa COD:",
     "totalEstimated": "Total na Tinatayang Shipping:",
-		"ratesDisclaimer": "Ballpark figures lang ang rates dito base sa karaniwang presyo ng couriers, hindi live quotes. Kumpirmahin ang aktwal na rate sa courier mo bago mag-ship."
+    "ratesDisclaimer": "Ballpark figures lang ang rates dito base sa karaniwang presyo ng couriers, hindi live quotes. Kumpirmahin ang aktwal na rate sa courier mo bago mag-ship."
   },
   "InvoiceFactoring": {
     "metaTitle": "Invoice Factoring & Discount Calculator | Pilipinas",
@@ -1948,7 +1952,7 @@
     "locationLabel": "Lugar ng Execution",
     "dueDateLabel": "Petsa ng Pagbayad (Due Date)",
     "generatedDocument": "Ginawang Dokumento",
-    "offlineSecure": "Offline / Ligtas",
+    "offlineSecure": "Tumatakbo sa browser mo",
     "template": "PROMISSORY NOTE\n\nAmount: {amount}\nDate: {date}\nLocation: {address}\n\nFOR VALUE RECEIVED, I, {borrower} (the \"Borrower\"), promise to pay {lender} (the \"Lender\"), the principal sum of {amount}, in Philippine currency.\n\nThis note shall be payable in full on or before {dueDate}. In the event of default in the payment of this note, the Borrower agrees to pay all reasonable costs of collection, including attorney''s fees.\n\nIN WITNESS WHEREOF, the Borrower has executed this Promissory Note on the date and place first above written.\n\n___________________________\n{borrower} (Borrower)\n\n___________________________\n{lender} (Lender)\n"
   },
   "DigitalTicketGenerator": {

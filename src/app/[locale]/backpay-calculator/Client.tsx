@@ -1,9 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { useShareParams } from "../../../hooks/useShareParams";
 import InteractiveSlider from "../components/InteractiveSlider";
 import TipCard from "../components/TipCard";
 import ToolHeader from "../components/ToolHeader";
@@ -29,9 +29,7 @@ const Chart = dynamic(() => import("./Chart"), {
 
 export default function BackpayClient() {
 	const t = useTranslations("BackpayCalculator");
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
+	const [searchParams, setShareParams] = useShareParams();
 
 	const [mounted, setMounted] = useState(false);
 	const [salary, setSalary] = useState(
@@ -63,9 +61,7 @@ export default function BackpayClient() {
 				newSearchParams.delete(key);
 			}
 		}
-		router.replace(`${pathname}?${newSearchParams.toString()}`, {
-			scroll: false,
-		});
+		setShareParams(newSearchParams);
 	};
 
 	// Computations

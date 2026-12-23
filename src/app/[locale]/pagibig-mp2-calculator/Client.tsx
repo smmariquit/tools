@@ -1,9 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
+import { useShareParams } from "../../../hooks/useShareParams";
 import InteractiveSlider from "../components/InteractiveSlider";
 import SampleCases from "../components/SampleCases";
 import TipCard from "../components/TipCard";
@@ -30,9 +30,7 @@ const Chart = dynamic(() => import("./Chart"), {
 
 export default function PagibigMP2Client() {
 	const t = useTranslations("PagibigMP2");
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
+	const [searchParams, setShareParams] = useShareParams();
 	const selectId = useId();
 
 	const [mounted, setMounted] = useState(false);
@@ -62,9 +60,7 @@ export default function PagibigMP2Client() {
 				newSearchParams.delete(key);
 			}
 		}
-		router.replace(`${pathname}?${newSearchParams.toString()}`, {
-			scroll: false,
-		});
+		setShareParams(newSearchParams);
 	};
 
 	const applyCase = (

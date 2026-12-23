@@ -1,8 +1,8 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { useShareParams } from "../../../hooks/useShareParams";
 import BackButton from "../../components/BackButton";
 import ToolEyebrow from "../../components/doodle/ToolEyebrow";
 import ToolIllustration from "../../components/illustrations/ToolIllustration";
@@ -11,9 +11,7 @@ import ToolLayout from "../components/ToolLayout";
 
 export default function AmilyarClient() {
 	const t = useTranslations("AmilyarCalculator");
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
+	const [searchParams, setShareParams] = useShareParams();
 
 	const [marketValueStr, setMarketValueStr] = useState(
 		searchParams.get("mv") || "2000000",
@@ -39,9 +37,7 @@ export default function AmilyarClient() {
 				newSearchParams.delete(key);
 			}
 		}
-		router.replace(`${pathname}?${newSearchParams.toString()}`, {
-			scroll: false,
-		});
+		setShareParams(newSearchParams);
 	};
 
 	const marketValue = parseFloat(marketValueStr) || 0;

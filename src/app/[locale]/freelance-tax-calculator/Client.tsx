@@ -1,9 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { useShareParams } from "../../../hooks/useShareParams";
 import BackButton from "../../components/BackButton";
 import ToolEyebrow from "../../components/doodle/ToolEyebrow";
 import ToolIllustration from "../../components/illustrations/ToolIllustration";
@@ -31,9 +31,7 @@ const Chart = dynamic(() => import("./Chart"), {
 
 export default function FreelanceTaxClient() {
 	const t = useTranslations("FreelanceTax");
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
+	const [searchParams, setShareParams] = useShareParams();
 
 	const [currencyMode, setCurrencyMode] = useState<"php" | "usd">(
 		(searchParams.get("currency") as "php" | "usd") || "usd",
@@ -61,9 +59,7 @@ export default function FreelanceTaxClient() {
 				newSearchParams.delete(key);
 			}
 		}
-		router.replace(`${pathname}?${newSearchParams.toString()}`, {
-			scroll: false,
-		});
+		setShareParams(newSearchParams);
 	};
 
 	const applyUsdCase = (usd: string, rate: string, upwork: boolean) => {

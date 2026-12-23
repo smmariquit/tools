@@ -1,8 +1,8 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { useShareParams } from "../../../hooks/useShareParams";
 import BackButton from "../../components/BackButton";
 import ToolEyebrow from "../../components/doodle/ToolEyebrow";
 import ToolIllustration from "../../components/illustrations/ToolIllustration";
@@ -11,9 +11,7 @@ import ToolLayout from "../components/ToolLayout";
 
 export default function LtoPenaltyClient() {
 	const t = useTranslations("LTOPenalty");
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
+	const [searchParams, setShareParams] = useShareParams();
 
 	const [vehicleType, setVehicleType] = useState<
 		"motorcycle" | "carLight" | "carMedium" | "carHeavy"
@@ -34,9 +32,7 @@ export default function LtoPenaltyClient() {
 			if (value) newSearchParams.set(key, value);
 			else newSearchParams.delete(key);
 		}
-		router.replace(`${pathname}?${newSearchParams.toString()}`, {
-			scroll: false,
-		});
+		setShareParams(newSearchParams);
 	};
 
 	const monthsLate = parseInt(monthsLateStr, 10) || 0;

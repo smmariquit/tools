@@ -2,7 +2,6 @@
   "Index": {
     "title": "Free Online Tools for Filipinos",
     "subtitle": "Accurate calculators, generators, and utilities designed specifically for the Philippines.",
-    "worksOffline": "Works Offline",
     "heroEyebrow": "made for Pinoys, by a Pinoy ✦",
     "searchNote": "psst: try \"income tax\" or \"sss\"",
     "paginationPrev": "Previous",
@@ -31,13 +30,13 @@
     "blogEyebrow": "from the notebook ✦"
   },
   "VisitorCount": {
-    "helped": "{count} helped",
-    "helpedSite": "{count} Pinoys helped",
+    "helped": "{count} visits",
+    "helpedSite": "{count} visits",
     "aria": "This page has helped {count} people so far"
   },
   "Share": {
     "copyLink": "Copy link",
-		"copyText": "Copy text",
+    "copyText": "Copy text",
     "copied": "Copied!"
   },
   "Navigation": {
@@ -49,7 +48,12 @@
     "pagibig": "Pag-IBIG/MP2",
     "idPhoto": "ID Photo"
   },
+  "TrustBadge": {
+    "title": "Rates used here are for {year}",
+    "message": "Last reviewed {date}. Check the latest issuance before you file or pay."
+  },
   "Footer": {
+    "allTools": "All tools",
     "skipToContent": "Skip to content",
     "tagline": "Free, accurate, and fast online calculators and utilities designed specifically for the Philippines.",
     "company": "Company",
@@ -580,7 +584,7 @@
     "totalInterestLabel": "Total Interest (Tubo)",
     "totalCostLabel": "Total Cost of Motorcycle",
     "warningTitle": "Financial Warning",
-    "warningDesc": "In-house dealer financing applies a flat monthly rate which results in an massive Effective Interest Rate (EIR). Consider saving up for a larger downpayment or using a bank personal loan instead.",
+    "warningDesc": "In-house dealer financing applies a flat monthly rate which makes the effective interest rate much higher than the quoted one. Consider saving up for a larger downpayment or using a bank personal loan instead.",
     "readGuideBtn": "Read the Buying Guide →"
   },
   "PRCBoardExamRating": {
@@ -948,7 +952,7 @@
     },
     "civil-service-reviewer": {
       "name": "Civil Service Exam Reviewer",
-      "desc": "Offline-capable mock exams for the Philippine CSE."
+      "desc": "Mock exams for the Philippine CSE."
     },
     "promissory-note-generator": {
       "name": "Promissory Note Generator",
@@ -1443,7 +1447,7 @@
     "fiveDaysSil": "5 Days SIL Cash:",
     "totalEquivalent": "Total Equivalent:",
     "totalRetirementPay": "Total Retirement Pay:",
-		"underFiveYearsNote": "Heads up: the optional retirement benefit under RA 7641 generally requires at least 5 years of service (and retirement age). Below that, this figure is only a goodwill computation, not a legal entitlement."
+    "underFiveYearsNote": "Heads up: the optional retirement benefit under RA 7641 generally requires at least 5 years of service (and retirement age). Below that, this figure is only a goodwill computation, not a legal entitlement."
   },
   "InfluencerRate": {
     "metaTitle": "Philippine Influencer & Talent Rate Calculator",
@@ -1522,12 +1526,12 @@
     "plateEndingLabel": "Plate Ending Digit (Month)",
     "scheduledMonthLabel": "Scheduled Month:",
     "plateMiddleLabel": "Plate Middle Digit (Week)",
-		"scheduledWeekLabel": "Scheduled week:",
-		"weeks": {
-			"w1": "1st to 7th of the month",
-			"w2": "8th to 14th of the month",
-			"w3": "15th to end of the month"
-		},
+    "scheduledWeekLabel": "Scheduled week:",
+    "weeks": {
+      "w1": "1st to 7th of the month",
+      "w2": "8th to 14th of the month",
+      "w3": "15th to end of the month"
+    },
     "lateMonthLabel": "I am renewing PAST my scheduled month (50% penalty)",
     "lateWeekLabel": "I am renewing in the right month, but PAST my scheduled week (Flat penalty)",
     "estimatedFeesTitle": "Estimated LTO Fees",
@@ -1616,8 +1620,8 @@
     "entryOrigin": "Entry (Origin)",
     "exitDestination": "Exit (Destination)",
     "feeLabel": "Fee:",
-		"rateUnavailable": "No published rate for this pair",
-		"rateUnavailableNote": "One or more legs have no published rate in the current TRB matrix, so they are counted as ₱0 in the total. Check the operator's toll matrix for those segments.",
+    "rateUnavailable": "No published rate for this pair",
+    "rateUnavailableNote": "One or more legs have no published rate in the current TRB matrix, so they are counted as ₱0 in the total. Check the operator's toll matrix for those segments.",
     "addExpressway": "+ Add Another Expressway",
     "totalTollFees": "Total Toll Fees",
     "totalEstimatedCost": "Total Estimated Cost",
@@ -1728,9 +1732,9 @@
   "CivilServiceReviewer": {
     "backToTools": "Back to Tools",
     "title": "Civil Service Exam Reviewer",
-    "subtitle": "Offline-capable mock exam questions with instant scoring and explanations.",
+    "subtitle": "Mock exam questions with instant scoring and explanations.",
     "metaTitle": "Civil Service Exam Reviewer | Philippines",
-    "metaDescription": "Offline-capable mock exam questions for the Philippine Civil Service Examination (CSE), with instant scoring and explanations.",
+    "metaDescription": "Mock exam questions for the Philippine Civil Service Examination (CSE), with instant scoring and explanations.",
     "questionProgress": "Question {current} of {total}",
     "score": "Score: {score}",
     "explanation": "Explanation:",
@@ -1887,7 +1891,7 @@
     "excessWeightFee": "Excess Weight Fee:",
     "codHandlingFee": "COD Handling Fee:",
     "totalEstimated": "Total Estimated Shipping:",
-		"ratesDisclaimer": "Rates here are ballpark figures modeled on typical courier pricing, not live quotes. Confirm the actual rate with your courier before shipping."
+    "ratesDisclaimer": "Rates here are ballpark figures modeled on typical courier pricing, not live quotes. Confirm the actual rate with your courier before shipping."
   },
   "InvoiceFactoring": {
     "metaTitle": "Invoice Factoring & Discount Calculator | Philippines",
@@ -1948,7 +1952,7 @@
     "locationLabel": "Execution Location",
     "dueDateLabel": "Maturity / Due Date",
     "generatedDocument": "Generated Document",
-    "offlineSecure": "Offline / Secure",
+    "offlineSecure": "Runs in your browser",
     "template": "PROMISSORY NOTE\n\nAmount: {amount}\nDate: {date}\nLocation: {address}\n\nFOR VALUE RECEIVED, I, {borrower} (the \"Borrower\"), promise to pay {lender} (the \"Lender\"), the principal sum of {amount}, in Philippine currency.\n\nThis note shall be payable in full on or before {dueDate}. In the event of default in the payment of this note, the Borrower agrees to pay all reasonable costs of collection, including attorney''s fees.\n\nIN WITNESS WHEREOF, the Borrower has executed this Promissory Note on the date and place first above written.\n\n___________________________\n{borrower} (Borrower)\n\n___________________________\n{lender} (Lender)\n"
   },
   "DigitalTicketGenerator": {

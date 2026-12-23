@@ -48,6 +48,7 @@ export const articleCanonicalTool: Record<string, string> = {
 	"philhealth-late-contribution-guide":
 		"/philhealth-late-contribution-calculator",
 	"philippine-backpay-computation-guide": "/backpay-calculator",
+	"motorcycle-installment-guide": "/motorcycle-loan-calculator",
 	"philippine-car-loan-guide-bank-vs-dealer": "/car-loan-calculator",
 	"philippine-fuel-cost-trip-calculator": "/fuel-cost-calculator",
 	"philippine-holiday-pay-rules": "/holiday-calculator",

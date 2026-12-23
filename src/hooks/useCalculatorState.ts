@@ -1,13 +1,11 @@
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
+import { useShareParams } from "./useShareParams";
 
 export function useCalculatorState<T>(
 	initialValues: T,
 	parsers: { [K in keyof T]: (val: string) => T[K] },
 ) {
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
+	const [searchParams, setShareParams] = useShareParams();
 
 	// Initialize state from URL or fallback to initialValues
 	const [state, setState] = useState<T>(() => {
@@ -38,11 +36,9 @@ export function useCalculatorState<T>(
 					newSearchParams.delete(key);
 				}
 			}
-			router.replace(`${pathname}?${newSearchParams.toString()}`, {
-				scroll: false,
-			});
+			setShareParams(newSearchParams);
 		},
-		[pathname, router, searchParams],
+		[searchParams, setShareParams],
 	);
 
 	return [state, updateState] as const;

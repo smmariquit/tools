@@ -17,10 +17,13 @@ export default async function PrivacyPolicy({
 		<div style={{ maxWidth: "800px", margin: "0 auto", paddingBottom: "40px" }}>
 			<div className="page-header" style={{ marginBottom: "24px" }}>
 				<h1 className="page-title">Privacy Policy</h1>
-				<p className="page-subtitle">Last Updated: December 21, 2026</p>
+				<p className="page-subtitle">Last Updated: December 24, 2026</p>
 			</div>
 
-			<div className="card" style={{ color: "var(--text-primary)" }}>
+			<div
+				className="card"
+				style={{ color: "var(--text-primary)", overflowWrap: "anywhere" }}
+			>
 				<p style={{ marginBottom: "16px" }}>
 					At PHTools, accessible from phtools.me, one of our main priorities is
 					the privacy of our visitors. This Privacy Policy document contains
@@ -35,10 +38,15 @@ export default async function PrivacyPolicy({
 				</h2>
 				<p style={{ marginBottom: "16px" }}>
 					We do not require you to create an account or provide personal
-					information to use our standard calculators. The data you input into
-					the calculators (such as salary amounts) is processed locally on your
-					device or immediately discarded. We do not store your financial data
-					on our servers.
+					information to use our standard calculators. Calculations run on your
+					device, and we do not store what you enter on our servers.
+				</p>
+				<p style={{ marginBottom: "16px" }}>
+					The Copy link button on many calculators makes a link with your inputs
+					in it (such as a salary amount). Anyone who opens that link can see
+					those numbers. Our web host receives them with the page request, and
+					the Google scripts on the page can read them from the address. Share
+					those links only with people you trust.
 				</p>
 
 				<h2
@@ -77,8 +85,9 @@ export default async function PrivacyPolicy({
 					in aggregate: which pages are visited, session counts, device type,
 					and approximate location (country or city level). These services use
 					cookies or similar identifiers. We do not use analytics data to
-					identify individual visitors, and calculator inputs are never sent to
-					these services. You can opt out of Google Analytics using the browser
+					identify individual visitors. What you type into a calculator is not
+					sent to them, unless it is already in the address because you opened a
+					copied link. You can opt out of Google Analytics using the browser
 					add-on at{" "}
 					<a
 						href="https://tools.google.com/dlpage/gaoptout"

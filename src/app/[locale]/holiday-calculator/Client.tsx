@@ -1,6 +1,5 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
@@ -8,6 +7,7 @@ import {
 	getHolidays,
 	payCategoryForHoliday,
 } from "@/data/holidays";
+import { useShareParams } from "../../../hooks/useShareParams";
 import BackButton from "../../components/BackButton";
 import ToolEyebrow from "../../components/doodle/ToolEyebrow";
 import ToolIllustration from "../../components/illustrations/ToolIllustration";
@@ -32,9 +32,7 @@ export default function HolidayClient() {
 	const t = useTranslations("HolidayCalculator");
 	const th = useTranslations("Holidays");
 	const locale = useLocale();
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
+	const [searchParams, setShareParams] = useShareParams();
 
 	const [dailyRateStr, setDailyRateStr] = useState(
 		searchParams.get("rate") || "1000",
@@ -64,9 +62,7 @@ export default function HolidayClient() {
 			if (value) newSearchParams.set(key, value);
 			else newSearchParams.delete(key);
 		}
-		router.replace(`${pathname}?${newSearchParams.toString()}`, {
-			scroll: false,
-		});
+		setShareParams(newSearchParams);
 	};
 
 	const applyCase = (

@@ -1,6 +1,5 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import {
@@ -9,6 +8,7 @@ import {
 	type PayCategory,
 	payCategoryForHoliday,
 } from "@/data/holidays";
+import { useShareParams } from "../../../hooks/useShareParams";
 import InteractiveSlider from "../components/InteractiveSlider";
 import SampleCases from "../components/SampleCases";
 import TipCard from "../components/TipCard";
@@ -40,9 +40,7 @@ export default function OvertimePayClient() {
 	const t = useTranslations("OvertimePay");
 	const th = useTranslations("Holidays");
 	const locale = useLocale();
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
+	const [searchParams, setShareParams] = useShareParams();
 	const selectWorkDaysId = useId();
 	const selectDayTypeId = useId();
 	const selectHolidayId = useId();
@@ -72,9 +70,7 @@ export default function OvertimePayClient() {
 				newSearchParams.delete(key);
 			}
 		}
-		router.replace(`${pathname}?${newSearchParams.toString()}`, {
-			scroll: false,
-		});
+		setShareParams(newSearchParams);
 	};
 
 	const applyCase = (

@@ -30,7 +30,6 @@ import Canonical from "../components/Canonical";
 import CookieConsent from "../components/CookieConsent";
 import WavyDivider from "../components/doodle/WavyDivider";
 import Logo from "../components/Logo";
-import OfflineToast from "../components/OfflineToast";
 import Navbar from "./components/Navbar";
 import { PostHogProvider } from "./providers";
 
@@ -147,7 +146,6 @@ export default async function RootLayout({
 							>
 								<div className="container">{children}</div>
 							</main>
-							<OfflineToast />
 
 							<footer
 								style={{
@@ -217,6 +215,15 @@ export default async function RootLayout({
 														gap: "8px",
 													}}
 												>
+													<Link
+														href={`/${locale}/categories`}
+														style={{
+															color: "var(--text-secondary)",
+															fontSize: "14px",
+														}}
+													>
+														{t("allTools")}
+													</Link>
 													<Link
 														href={`/${locale}/about`}
 														style={{

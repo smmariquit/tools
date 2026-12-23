@@ -2,8 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { shareUrl } from "../../hooks/useShareParams";
 
-/** Small icon button that copies the current page URL to the clipboard. */
+/** Small icon button that copies a link with the current inputs to the clipboard. */
 export default function CopyLinkButton() {
 	const t = useTranslations("Share");
 	const [copied, setCopied] = useState(false);
@@ -16,12 +17,12 @@ export default function CopyLinkButton() {
 
 	async function copy() {
 		try {
-			await navigator.clipboard.writeText(window.location.href);
+			await navigator.clipboard.writeText(shareUrl());
 			setCopied(true);
 		} catch {
 			// Fallback for older browsers / insecure contexts.
 			const ta = document.createElement("textarea");
-			ta.value = window.location.href;
+			ta.value = shareUrl();
 			ta.style.position = "fixed";
 			ta.style.opacity = "0";
 			document.body.appendChild(ta);

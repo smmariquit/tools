@@ -90,7 +90,7 @@ export default function DeMinimisClient() {
 			<ToolHeader title={t("title")} subtitle={t("subtitle")} />
 
 			<div style={{ marginTop: "24px", width: "100%" }}>
-				<TrustBadge year={2026} lastReviewed="May 2026" />
+				<TrustBadge year={2026} lastReviewed="December 2026" />
 			</div>
 
 			<div className="tool-grid">

@@ -11,6 +11,7 @@ import {
 } from "../../../../lib/mdx";
 import BackButton from "../../../components/BackButton";
 import WavyDivider from "../../../components/doodle/WavyDivider";
+import { MdxLink } from "../../../components/LocaleLink";
 import MdxChart from "../../../components/mdx/MdxChart";
 import RegionalNote from "../../../components/mdx/RegionalNote";
 import { mdxTableComponents } from "../../../components/mdx/tableComponents";
@@ -148,12 +149,7 @@ export default async function BlogPost({
 		li: (props: React.HTMLAttributes<HTMLLIElement>) => (
 			<li style={{ marginBottom: "8px" }} {...props} />
 		),
-		a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-			<a
-				style={{ color: "var(--primary)", textDecoration: "underline" }}
-				{...props}
-			/>
-		),
+		a: MdxLink,
 		...mdxTableComponents,
 	};
 

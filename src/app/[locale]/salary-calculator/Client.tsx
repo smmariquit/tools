@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useCalculatorState } from "../../../hooks/useCalculatorState";
+import { shareUrl } from "../../../hooks/useShareParams";
 import { computeSalary, EmploymentType } from "../../../lib/salaryLogic";
 import InteractiveSlider from "../components/InteractiveSlider";
 import PremiumLegend from "../components/PremiumLegend";
@@ -91,7 +92,7 @@ export default function SalaryCalculator({
 		const shareData = {
 			title: "My Philippine Salary Computation",
 			text: `My gross salary is ₱${salary.toLocaleString()}, and my net take-home pay is ₱${netPay.toLocaleString()} after taxes and deductions! Calculate yours here:`,
-			url: window.location.href,
+			url: shareUrl(),
 		};
 
 		if (navigator.share) {

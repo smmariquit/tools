@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { setRequestLocale } from "next-intl/server";
+import Link from "../../components/LocaleLink";
 export const metadata: Metadata = {
 	title: "About PHTools & the Person Behind It | Simonee Mariquit",
 	description:
@@ -152,7 +152,7 @@ export default async function About({
 					</a>
 					, where you can file an issue if a rate changed, suggest a new
 					calculator, or send a pull request. Transparency is the whole point:
-					no hidden math, no data harvesting, everything runs in your browser.
+					no hidden math, and the calculations run in your browser.
 				</p>
 
 				<h2

@@ -45,7 +45,7 @@ export default async function Page({
 			>
 				<MotorcycleLoanClient />
 			</Suspense>
-			<ToolPageBottom slug="philippine-car-loan-guide-bank-vs-dealer" />
+			<ToolPageBottom slug="motorcycle-installment-guide" />
 		</>
 	);
 }

@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { toolCategories } from "../../lib/routes";
+import Link from "./LocaleLink";
 import ToolIcon from "./ToolIcon";
 
 export default function ToolFooter({ currentPath }: { currentPath: string }) {

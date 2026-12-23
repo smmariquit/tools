@@ -1,15 +1,13 @@
+import { useTranslations } from "next-intl";
+
 export default function TrustBadge({
 	year,
 	lastReviewed,
-	message,
 }: {
 	year: number;
 	lastReviewed: string;
-	message?: string;
 }) {
-	const displayMessage =
-		message ||
-		`Tax brackets and statutory formulas are fully updated in accordance with ${year} official schedules.`;
+	const t = useTranslations("TrustBadge");
 	return (
 		<div
 			style={{
@@ -33,7 +31,7 @@ export default function TrustBadge({
 						marginBottom: "4px",
 					}}
 				>
-					Verified Active for {year}
+					{t("title", { year: String(year) })}
 				</strong>
 				<p
 					style={{
@@ -43,7 +41,7 @@ export default function TrustBadge({
 						lineHeight: 1.4,
 					}}
 				>
-					{displayMessage} (Last reviewed: {lastReviewed})
+					{t("message", { date: lastReviewed })}
 				</p>
 			</div>
 		</div>

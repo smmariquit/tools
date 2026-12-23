@@ -1,13 +1,10 @@
-"use client";
-
-import Link from "next/link";
-import { useState } from "react";
+import Link from "../../components/LocaleLink";
 
 const faqs = [
 	{
 		question: "How accurate are the calculators on PHTools?",
 		answer:
-			"Our calculators are strictly based on the latest 2026 Philippine government mandates, including the Social Security Act of 2018 (RA 11199), the Universal Health Care Act (RA 11223), and the TRAIN Law tax brackets. We continuously update our logic whenever the BIR, SSS, PhilHealth, or Pag-IBIG release new memoranda.",
+			"The calculators follow published Philippine rules, including the Social Security Act of 2018 (RA 11199), the Universal Health Care Act (RA 11223) and the TRAIN Law tax brackets. Guides list the issuances they use and the date they were last updated. If you see a rate that is out of date, email us and we'll check it against the agency's own page.",
 	},
 	{
 		question: "Where can I find the official contribution tables?",
@@ -17,12 +14,12 @@ const faqs = [
 	{
 		question: "Why did my net pay go down compared to last year?",
 		answer:
-			"In 2026, scheduled mandatory contribution hikes took effect. For example, the SSS contribution rate is now 15% (up from previous years) with a maximum Monthly Salary Credit (MSC) of ₱35,000. PhilHealth also enforces a 5% premium rate. These increased deductions lower your take-home pay.",
+			"The usual reasons are a raise that moved you into a higher tax bracket or salary credit, or a contribution increase. The last SSS increase was in January 2025, when the rate went from 14% to 15% and the maximum Monthly Salary Credit (MSC) went up to ₱35,000. PhilHealth has charged 5% since 2024. Compare the deductions on two payslips to see which one changed.",
 	},
 	{
 		question: "Can I use this for official payroll processing?",
 		answer:
-			"No. While our formulas are mathematically identical to government matrices, PHTools is designed for estimation and educational purposes only. You should always consult with a certified accountant or use official payroll software (like Sprout) for business compliance.",
+			"No. PHTools is for estimates and learning. Use payroll software or ask an accountant for official payroll, and check the result against the agency's own table.",
 	},
 	{
 		question: "How do you calculate the Pag-IBIG deduction?",
@@ -37,7 +34,7 @@ const faqs = [
 	{
 		question: "How is my data and privacy handled?",
 		answer:
-			"We prioritize your privacy. The financial data you input is processed locally on your device and is never stored on our servers. For data retention inquiries or to exercise your privacy rights under the National Privacy Commission, please contact our Data Protection Officer at semariquit@gmail.com.",
+			"Calculations run on your device and we don't store what you enter on our servers. If you press Copy link, the link you get contains your inputs. Anyone who opens it can see those numbers, and so can our web host and the Google scripts on the page. For privacy questions, email our Data Protection Officer at semariquit@gmail.com.",
 	},
 	{
 		question: "How can I contact support or request a new calculator?",
@@ -47,7 +44,7 @@ const faqs = [
 	{
 		question: "Are the calculators free to use?",
 		answer:
-			"Yes. Every calculator on PHTools is 100% free, with no sign-up, login, or subscription required. We keep the entire suite free for students, employees, freelancers, and HR practitioners by running unobtrusive ads, which is the only thing that funds the site.",
+			"Yes. Every calculator is free, with no sign-up, login or subscription. The site may show ads to help cover its costs.",
 	},
 	{
 		question: "Do I need to create an account?",
@@ -57,7 +54,7 @@ const faqs = [
 	{
 		question: "Can I install PHTools on my phone or use it offline?",
 		answer:
-			"Yes. PHTools is a Progressive Web App (PWA), so you can use 'Add to Home Screen' on Android or iOS to install it like a regular app. Once a calculator has loaded, you can keep using it even without an internet connection.",
+			"You can use 'Add to Home Screen' on Android or iOS to open PHTools like an app. You still need an internet connection to load a page.",
 	},
 	{
 		question: "What languages does PHTools support?",
@@ -89,18 +86,16 @@ const faqs = [
 	{
 		question: "Can I save or share my computation?",
 		answer:
-			"Yes. Most calculators store your inputs directly in the page URL, so you can bookmark a result or paste the link to a friend, your HR, or your accountant, and they will see the exact same computation you did.",
+			"Yes. On most calculators, press Copy link to get a link with your inputs in it. You can bookmark it or send it to a friend, HR or your accountant, and they will see the same computation.",
 	},
 	{
 		question: "Are the 2026 SSS, PhilHealth, and Pag-IBIG rates final?",
 		answer:
-			"We track these against the official issuances from the SSS, PhilHealth (the Universal Health Care 5% premium schedule), and the Pag-IBIG Fund. Rates can still be adjusted by new memoranda within the year; whenever that happens, we update the calculator logic and reflect the change.",
+			"Agencies can change rates during the year. When a new issuance comes out, we update the calculator and note the change in the guide's changelog. Check the agency's page before you pay or file.",
 	},
 ];
 
 export default function FAQ() {
-	const [openIndex, setOpenIndex] = useState<number | null>(0);
-
 	return (
 		<div style={{ maxWidth: "800px", margin: "0 auto" }}>
 			<div style={{ marginBottom: "32px", textAlign: "center" }}>
@@ -124,48 +119,29 @@ export default function FAQ() {
 							marginBottom: index === faqs.length - 1 ? "0" : "16px",
 						}}
 					>
-						<button
-							onClick={() => setOpenIndex(openIndex === index ? null : index)}
-							style={{
-								width: "100%",
-								display: "flex",
-								justifyContent: "space-between",
-								alignItems: "center",
-								background: "none",
-								border: "none",
-								padding: "8px 0",
-								cursor: "pointer",
-								textAlign: "left",
-								fontSize: "16px",
-								fontWeight: 600,
-								color: "var(--text-primary)",
-							}}
-						>
-							{faq.question}
-							<span
+						<details open={index === 0}>
+							<summary
 								style={{
-									fontSize: "20px",
-									color: "var(--primary)",
-									transform: openIndex === index ? "rotate(45deg)" : "none",
-									transition: "transform 0.2s ease",
+									padding: "8px 0",
+									cursor: "pointer",
+									fontSize: "16px",
+									fontWeight: 600,
+									color: "var(--text-primary)",
 								}}
 							>
-								+
-							</span>
-						</button>
-
-						{openIndex === index && (
-							<div
+								{faq.question}
+							</summary>
+							<p
 								style={{
-									marginTop: "12px",
+									margin: "12px 0 0",
 									color: "var(--text-secondary)",
 									fontSize: "15px",
 									lineHeight: "1.6",
 								}}
 							>
 								{faq.answer}
-							</div>
-						)}
+							</p>
+						</details>
 					</div>
 				))}
 			</div>

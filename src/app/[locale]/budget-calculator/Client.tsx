@@ -1,9 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
+import { useShareParams } from "../../../hooks/useShareParams";
 import { reverseSalary } from "../../../lib/reverseSalaryLogic";
 import SampleCases from "../components/SampleCases";
 import ToolHeader from "../components/ToolHeader";
@@ -72,9 +72,7 @@ const FAMILY_EXPENSES: Expense[] = [
 
 export default function BudgetCalculator() {
 	const t = useTranslations("BudgetCalculator");
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
+	const [searchParams, setShareParams] = useShareParams();
 
 	const [expenses, setExpenses] = useState<Expense[]>(() => {
 		const urlExpenses = searchParams.get("expenses");
@@ -101,11 +99,9 @@ export default function BudgetCalculator() {
 				if (value && value !== "0") newSearchParams.set(key, value);
 				else newSearchParams.delete(key);
 			}
-			router.replace(`${pathname}?${newSearchParams.toString()}`, {
-				scroll: false,
-			});
+			setShareParams(newSearchParams);
 		},
-		[router, pathname, searchParams],
+		[searchParams, setShareParams],
 	);
 
 	useEffect(() => {

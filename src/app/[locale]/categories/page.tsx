@@ -1,7 +1,7 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import { setRequestLocale } from "next-intl/server";
 import { toolCategories } from "../../../lib/routes";
+import Link from "../../components/LocaleLink";
 
 export const metadata: Metadata = {
 	title: "Tool Categories | PHTools",
@@ -25,7 +25,7 @@ export default async function CategoriesPage({
 	setRequestLocale((await params).locale);
 	return (
 		<div style={{ maxWidth: "1000px", margin: "0 auto", padding: "40px 20px" }}>
-			<h1 style={{ marginBottom: "16px" }}>PHTools Category Hubs</h1>
+			<h1 style={{ marginBottom: "16px" }}>All PHTools Calculators</h1>
 			<p
 				style={{
 					marginBottom: "40px",
@@ -33,8 +33,7 @@ export default async function CategoriesPage({
 					fontSize: "1.1rem",
 				}}
 			>
-				Explore our deep, mathematically rigorous utilities divided by specific
-				statutory and academic sectors.
+				Pick a category to see every calculator in it.
 			</p>
 			<div
 				style={{
@@ -74,7 +73,7 @@ export default async function CategoriesPage({
 								margin: 0,
 							}}
 						>
-							Explore {cat.items.length} highly accurate tools and resources.
+							{cat.items.map((item) => item.name).join(", ")}
 						</p>
 					</Link>
 				))}

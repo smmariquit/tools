@@ -322,7 +322,7 @@ h6 {
 @media (max-width: 768px) {
 	.tool-grid,
 	.tool-grid-even {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 

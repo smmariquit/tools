@@ -1,9 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
+import { useShareParams } from "../../../hooks/useShareParams";
 import TipCard from "../components/TipCard";
 import ToolHeader from "../components/ToolHeader";
 import ToolLayout from "../components/ToolLayout";
@@ -28,9 +28,7 @@ const Chart = dynamic(() => import("./Chart"), {
 
 export default function HomeLoanCalculator() {
 	const t = useTranslations("HomeLoanCalculator");
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
+	const [searchParams, setShareParams] = useShareParams();
 
 	const [priceStr, setPriceStr] = useState(
 		searchParams.get("price") || "5000000",
@@ -52,11 +50,9 @@ export default function HomeLoanCalculator() {
 				if (value) newSearchParams.set(key, value);
 				else newSearchParams.delete(key);
 			}
-			router.replace(`${pathname}?${newSearchParams.toString()}`, {
-				scroll: false,
-			});
+			setShareParams(newSearchParams);
 		},
-		[router, pathname, searchParams],
+		[searchParams, setShareParams],
 	);
 
 	useEffect(() => {

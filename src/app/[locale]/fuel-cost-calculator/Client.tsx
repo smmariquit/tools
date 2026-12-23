@@ -1,9 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { useShareParams } from "../../../hooks/useShareParams";
 import BackButton from "../../components/BackButton";
 import ToolEyebrow from "../../components/doodle/ToolEyebrow";
 import ToolIllustration from "../../components/illustrations/ToolIllustration";
@@ -35,9 +35,7 @@ const RouteSelectorMap = dynamic(
 
 export default function FuelCostClient() {
 	const t = useTranslations("FuelCost");
-	const router = useRouter();
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
+	const [searchParams, setShareParams] = useShareParams();
 
 	const [distanceStr, setDistanceStr] = useState(
 		searchParams.get("dist") || "250",
@@ -62,9 +60,7 @@ export default function FuelCostClient() {
 				newSearchParams.delete(key);
 			}
 		}
-		router.replace(`${pathname}?${newSearchParams.toString()}`, {
-			scroll: false,
-		});
+		setShareParams(newSearchParams);
 	};
 
 	const distance = parseFloat(distanceStr) || 0;

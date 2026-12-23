@@ -103,6 +103,42 @@ export default async function Contact({
 					github.com/smmariquit
 				</a>
 			</div>
+
+			<div className="card" style={{ marginTop: "24px", lineHeight: 1.7 }}>
+				<h2 style={{ fontSize: "20px", marginBottom: "12px" }}>
+					Reporting a wrong number
+				</h2>
+				<p style={{ marginBottom: "12px" }}>
+					Corrections are the most useful emails we get. Please include these
+					details.
+				</p>
+				<ul style={{ paddingLeft: "24px", marginBottom: "24px" }}>
+					<li>the calculator or guide you were using</li>
+					<li>the inputs you entered and the result you got</li>
+					<li>the result you expected</li>
+					<li>a link to the agency table or issuance, if you have it</li>
+				</ul>
+				<p style={{ marginBottom: "24px" }}>
+					We check the report against the agency&apos;s own page. If a guide
+					changes, the fix is listed in its changelog.
+				</p>
+				<h2 style={{ fontSize: "20px", marginBottom: "12px" }}>
+					Asking for a new calculator
+				</h2>
+				<p style={{ marginBottom: "24px" }}>
+					Tell us what you need to compute and which rule or table it follows. A
+					real example with numbers helps a lot.
+				</p>
+				<h2 style={{ fontSize: "20px", marginBottom: "12px" }}>
+					What we can&apos;t help with
+				</h2>
+				<p style={{ margin: 0 }}>
+					PHTools is not a government office. We can&apos;t look up your SSS,
+					PhilHealth, Pag-IBIG or BIR records, file anything for you or give tax
+					or legal advice. Please contact the agency for those. Don&apos;t email
+					us ID numbers or account details.
+				</p>
+			</div>
 		</div>
 	);
 }
