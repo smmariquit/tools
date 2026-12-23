@@ -3,6 +3,8 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { SSS_BENEFIT_MSC_CAP } from "../../../core/calculators/sssMaternity";
+import { calculateSSSPension } from "../../../core/calculators/sssPension";
 import InteractiveSlider from "../components/InteractiveSlider";
 import TipCard from "../components/TipCard";
 import ToolHeader from "../components/ToolHeader";
@@ -16,7 +18,10 @@ export default function SssPensionClient() {
 
 	const [mounted, setMounted] = useState(false);
 	const [amsc, setAmsc] = useState(
-		parseFloat(searchParams.get("amsc") || "20000"),
+		Math.min(
+			parseFloat(searchParams.get("amsc") || "20000"),
+			SSS_BENEFIT_MSC_CAP,
+		),
 	);
 	const [cys, setCys] = useState(parseFloat(searchParams.get("cys") || "15"));
 
@@ -39,19 +44,14 @@ export default function SssPensionClient() {
 	};
 
 	// Computations
-	let formula1 = 0;
-	let formula2 = 0;
-	let formula3 = 0;
-	let monthlyPension = 0;
+	const {
+		formula1,
+		formula2,
+		pension: monthlyPension,
+	} = calculateSSSPension(amsc, cys);
 	let bestFormula = "";
 
 	if (cys >= 10) {
-		formula1 = 300 + 0.2 * amsc + 0.02 * amsc * (cys - 10);
-		formula2 = 0.4 * amsc;
-		formula3 = cys >= 20 ? 2400 : 1200;
-
-		monthlyPension = Math.max(formula1, formula2, formula3);
-
 		if (monthlyPension === formula1) bestFormula = t("formula1");
 		else if (monthlyPension === formula2) bestFormula = t("formula2");
 		else bestFormula = t("formula3");
@@ -95,7 +95,7 @@ export default function SssPensionClient() {
 						label={t("amsc")}
 						value={amsc}
 						min={0}
-						max={35000}
+						max={SSS_BENEFIT_MSC_CAP}
 						step={500}
 						onChange={(val) => {
 							setAmsc(val);

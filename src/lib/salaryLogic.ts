@@ -63,10 +63,9 @@ export function computeSalary(
 		}
 
 		// PhilHealth
+		// Basic salary only, no allowances (PhilHealth Advisory 2025-0002)
 		const philhealthBase =
-			totalTaxableMonthly > 0
-				? Math.min(Math.max(totalTaxableMonthly, 10000), 100000)
-				: 0;
+			monthlySalary > 0 ? Math.min(Math.max(monthlySalary, 10000), 100000) : 0;
 		philhealthDeduction = philhealthBase * 0.025;
 
 		if (employmentType === "Kasambahay") {
@@ -84,14 +83,14 @@ export function computeSalary(
 		sssDeduction = monthlySalary * 0.09; // Use sssDeduction variable for GSIS in UI
 
 		// PhilHealth is the same
+		// Basic salary only, no allowances (PhilHealth Advisory 2025-0002)
 		const philhealthBase =
-			totalTaxableMonthly > 0
-				? Math.min(Math.max(totalTaxableMonthly, 10000), 100000)
-				: 0;
+			monthlySalary > 0 ? Math.min(Math.max(monthlySalary, 10000), 100000) : 0;
 		philhealthDeduction = philhealthBase * 0.025;
 
-		// Pag-IBIG is typically 100 or 2% of basic up to 5000 (which is 100)
-		pagibigDeduction = 100;
+		// Same 2% up to 200 as private (Pag-IBIG Circular 460, DBM CL 2024-2)
+		pagibigDeduction =
+			totalTaxableMonthly > 0 ? Math.min(totalTaxableMonthly * 0.02, 200) : 0;
 	} else if (employmentType === "Self-Employed") {
 		// Self-employed pays full contributions voluntarily, we'll assume they pay them manually
 		// but standard "net pay" from clients doesn't deduct this automatically.

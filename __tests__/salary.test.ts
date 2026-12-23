@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { computeSalary } from "../src/lib/salaryLogic";
 
 describe("Salary Computation Logic", () => {
 	it("should calculate SSS Max MSC correctly", () => {
@@ -24,5 +25,17 @@ describe("Salary Computation Logic", () => {
 			tax = 1875 + (taxableIncome - 33333) * 0.2;
 		}
 		expect(Math.round(tax * 100) / 100).toBe(4568.4);
+	});
+});
+
+describe("computeSalary", () => {
+	it("bases PhilHealth on basic salary, not allowances", () => {
+		const r = computeSalary("30000", "Monthly", "10000", "0", "Private");
+		expect(r.philhealthDeduction).toBe(750);
+	});
+
+	it("deducts 200 Pag-IBIG from government employees", () => {
+		const r = computeSalary("30000", "Monthly", "0", "0", "Government");
+		expect(r.pagibigDeduction).toBe(200);
 	});
 });

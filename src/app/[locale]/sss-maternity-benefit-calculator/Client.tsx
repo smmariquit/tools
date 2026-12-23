@@ -2,6 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import {
+	calculateSSSMaternity,
+	SSS_BENEFIT_MSC_CAP,
+} from "../../../core/calculators/sssMaternity";
 import PrivacyGuarantee from "../../components/PrivacyGuarantee";
 import TrustBadge from "../../components/TrustBadge";
 import ToolHeader from "../components/ToolHeader";
@@ -12,7 +16,7 @@ export default function SssMaternityClient() {
 	const [deliveryDate, setDeliveryDate] = useState("");
 	const [leaveType, setLeaveType] = useState("105");
 	const [mscs, setMscs] = useState<number[]>([
-		30000, 30000, 30000, 30000, 30000, 30000,
+		20000, 20000, 20000, 20000, 20000, 20000,
 	]);
 
 	const handleMscChange = (index: number, val: number) => {
@@ -71,9 +75,11 @@ export default function SssMaternityClient() {
 		});
 	}
 
-	const totalMsc = mscs.reduce((a, b) => a + b, 0);
-	const dailyAllowance = totalMsc / 180;
-	const totalBenefit = dailyAllowance * Number(leaveType);
+	const {
+		totalMsc,
+		adsc: dailyAllowance,
+		benefit: totalBenefit,
+	} = calculateSSSMaternity(mscs, Number(leaveType));
 
 	const formatPHP = (val: number) =>
 		new Intl.NumberFormat("en-PH", {
@@ -192,6 +198,8 @@ export default function SssMaternityClient() {
 									<input
 										id="f-field-3"
 										type="number"
+										max={SSS_BENEFIT_MSC_CAP}
+										placeholder="Max 20000"
 										className="form-control"
 										value={msc || ""}
 										onChange={(e) => handleMscChange(i, Number(e.target.value))}

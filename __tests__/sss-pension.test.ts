@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
+import { calculateSSSPension } from "../src/core/calculators/sssPension";
 
 describe("SSS Pension Logic", () => {
+	it("caps the AMSC at 20,000", () => {
+		expect(calculateSSSPension(35000, 25).pension).toBe(10300);
+		expect(calculateSSSPension(35000, 15).pension).toBe(8000);
+		expect(calculateSSSPension(35000, 9).pension).toBe(0);
+	});
+
 	it("should return 0 pension if Credited Years of Service is less than 10", () => {
 		const cys = 9;
 		expect(cys < 10).toBe(true);

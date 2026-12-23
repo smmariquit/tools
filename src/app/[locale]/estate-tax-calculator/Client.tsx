@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { calculateEstateTax } from "../../../core/calculators/estateTax";
 import ToolHeader from "../components/ToolHeader";
 import ToolLayout from "../components/ToolLayout";
 
@@ -9,17 +10,13 @@ export default function EstateTaxClient() {
 	const t = useTranslations("EstateTax");
 	const [grossEstate, setGrossEstate] = useState(15000000);
 	const [familyHome, setFamilyHome] = useState(8000000);
-	const [medicalExpenses, setMedicalExpenses] = useState(500000);
 	const [otherDeductions, setOtherDeductions] = useState(0);
 
-	const STANDARD_DEDUCTION = 5000000;
-	const allowedFamilyHome = Math.min(familyHome, 10000000);
-	const allowedMedical = Math.min(medicalExpenses, 500000);
-
-	const totalDeductions =
-		STANDARD_DEDUCTION + allowedFamilyHome + allowedMedical + otherDeductions;
-	const netEstate = Math.max(0, grossEstate - totalDeductions);
-	const estateTaxDue = netEstate * 0.06;
+	const { totalDeductions, netEstate, estateTaxDue } = calculateEstateTax(
+		grossEstate,
+		familyHome,
+		otherDeductions,
+	);
 
 	const formatPHP = (val: number) =>
 		new Intl.NumberFormat("en-PH", {
@@ -100,28 +97,6 @@ export default function EstateTaxClient() {
 								}}
 							>
 								{t("familyHomeHint")}
-							</p>
-						</div>
-
-						<div className="form-group" style={{ marginBottom: "16px" }}>
-							<label className="form-label" htmlFor="f-medicalLabel">
-								{t("medicalLabel")}
-							</label>
-							<input
-								id="f-medicalLabel"
-								type="number"
-								className="form-control"
-								value={medicalExpenses || ""}
-								onChange={(e) => setMedicalExpenses(Number(e.target.value))}
-							/>
-							<p
-								style={{
-									fontSize: "14px",
-									color: "var(--text-secondary)",
-									marginTop: "4px",
-								}}
-							>
-								{t("medicalHint")}
 							</p>
 						</div>
 
