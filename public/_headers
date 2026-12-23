@@ -9,6 +9,10 @@
 /ceb/*
   X-Robots-Tag: noindex, follow
 
+# Search has no content of its own.
+/en/search
+  X-Robots-Tag: noindex, follow
+
 # The workers.dev URL is a full duplicate of production.
 https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex, follow

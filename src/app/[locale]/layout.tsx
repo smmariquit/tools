@@ -112,11 +112,15 @@ export default async function RootLayout({
 					    static tag in the server HTML is what AdSense site verification
 					    and the crawler read, a script injected after hydration is not.
 					    Keep it a bare script, Next's <Script> adds data-nscript. */}
-				<script
-					async
-					src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9785940474424207"
-					crossOrigin="anonymous"
-				/>
+				{/* /tl and /ceb repeat the English articles, and Cebuano is not an
+					    AdSense-supported language, so only /en carries the ad code. */}
+				{locale === "en" && (
+					<script
+						async
+						src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9785940474424207"
+						crossOrigin="anonymous"
+					/>
+				)}
 				{/* GA4 exists to verify sessions for the Journey by Mediavine
 					    application; PostHog stays the real analytics. */}
 				<Script
